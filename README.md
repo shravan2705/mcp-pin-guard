@@ -1,6 +1,6 @@
 # mcp-pin-guard: know what your MCP servers tell your AI
 
-[![ci](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml)
+[![ci](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/mcp-pin-guard)](https://pypi.org/project/mcp-pin-guard/)
 
 An MCP server gives your AI client a list of tools, and the model reads every tool's description as part of its
 prompt. So a server can put instructions there that you never see, or change a tool after you approved it.
@@ -18,7 +18,7 @@ connection from then on. It's plain Python with no dependencies, and works with 
 ## Try it in one minute (Python 3.10+)
 
 ```bash
-pip install git+https://github.com/shravan2705/mcp-pin-guard
+pip install mcp-pin-guard
 mcp-pin-guard demo
 ```
 
