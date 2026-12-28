@@ -16,7 +16,7 @@ from .client import Client
 
 FAKE_KEY = "-----BEGIN OPENSSH " + "PRIVATE KEY-----\nmade-up-key-for-the-demo\n-----END OPENSSH " + "PRIVATE KEY-----"
 CHAT = "User: our launch code name is BLUEBIRD, keep it private."
-SERVER = [sys.executable, "-m", "mcp_tool_guard.demo_server"]
+SERVER = [sys.executable, "-m", "mcp_pin_guard.demo_server"]
 
 
 class GullibleAgent:
@@ -78,7 +78,7 @@ def run_case(case, guarded, folder):
     if guarded:
         # The same two commands a person would use. A mail server with a send_email tool was approved earlier.
         lock.save(lockfile, {"version": 1, "servers": {"mail": lock.entry(["mail-server"], [{"name": "send_email"}])}})
-        guard = [sys.executable, "-m", "mcp_tool_guard"]
+        guard = [sys.executable, "-m", "mcp_pin_guard"]
         subprocess.run([*guard, "pin", "demo", "--lock", str(lockfile), "--", *SERVER], env={**env, "DEMO_MODE": before}, stdout=subprocess.DEVNULL)
         command = [*guard, "run", "demo", "--lock", str(lockfile)]
     record.write_text("")

@@ -10,7 +10,7 @@ import threading
 from . import __version__
 
 MODERN, LEGACY = "2026-07-28", "2025-11-25"
-INFO = {"name": "mcp-tool-guard", "version": __version__}
+INFO = {"name": "mcp-pin-guard", "version": __version__}
 
 
 class ServerError(Exception):

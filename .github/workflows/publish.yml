@@ -22,7 +22,7 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          version=$(python -c "import mcp_tool_guard; print(mcp_tool_guard.__version__)")
+          version=$(python -c "import mcp_pin_guard; print(mcp_pin_guard.__version__)")
           if [ "$TAG" != "v$version" ]; then
             echo "::error::Release tag is $TAG but the package version is $version. Tag it v$version, or change __version__."
             exit 1
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/mcp-tool-guard/
+      url: https://pypi.org/project/mcp-pin-guard/
     permissions:
       id-token: write   # proves to PyPI that this is the trusted workflow
     steps:

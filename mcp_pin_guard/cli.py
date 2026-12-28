@@ -1,4 +1,4 @@
-"""mcp-tool-guard: scan, pin, check, run and demo."""
+"""mcp-pin-guard: scan, pin, check, run and demo."""
 import argparse
 import json
 import os
@@ -8,12 +8,12 @@ from pathlib import Path
 from . import __version__, lock, proxy, rules
 from .client import Client, ServerError
 
-USAGE = """mcp-tool-guard scan -- COMMAND...          look for poisoned tool definitions
-       mcp-tool-guard scan --config FILE          the same, for every server in an MCP client config
-       mcp-tool-guard pin NAME -- COMMAND...      approve this server's tools and save their fingerprints
-       mcp-tool-guard check NAME                  has anything changed since you approved it?
-       mcp-tool-guard run NAME                    start the server behind the guard (your AI client runs this)
-       mcp-tool-guard demo                        seven attacks and two normal uses, with and without the guard"""
+USAGE = """mcp-pin-guard scan -- COMMAND...          look for poisoned tool definitions
+       mcp-pin-guard scan --config FILE          the same, for every server in an MCP client config
+       mcp-pin-guard pin NAME -- COMMAND...      approve this server's tools and save their fingerprints
+       mcp-pin-guard check NAME                  has anything changed since you approved it?
+       mcp-pin-guard run NAME                    start the server behind the guard (your AI client runs this)
+       mcp-pin-guard demo                        seven attacks and two normal uses, with and without the guard"""
 
 
 def read_server(command, env=None):
@@ -92,7 +92,7 @@ def approved_server(args):
     try:
         return lock.load(args.lock)["servers"][args.name]
     except KeyError:
-        sys.exit(f"{args.name!r} is not in {args.lock}. Approve it first: mcp-tool-guard pin {args.name} -- COMMAND")
+        sys.exit(f"{args.name!r} is not in {args.lock}. Approve it first: mcp-pin-guard pin {args.name} -- COMMAND")
 
 
 def check(args, _):
@@ -112,7 +112,7 @@ def run(args, _):
     approved = approved_server(args)
 
     def log(event):
-        print("mcp-tool-guard: " + " ".join(f"{k}={v}" for k, v in event.items()), file=sys.stderr, flush=True)
+        print("mcp-pin-guard: " + " ".join(f"{k}={v}" for k, v in event.items()), file=sys.stderr, flush=True)
         if args.log:
             with open(args.log, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"server": args.name, **event}) + "\n")
@@ -130,7 +130,7 @@ def demo(args, _):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     argv, command = (argv[:argv.index("--")], argv[argv.index("--") + 1:]) if "--" in argv else (argv, [])
-    p = argparse.ArgumentParser(prog="mcp-tool-guard", usage=USAGE, description="Check, pin and guard the tools an MCP server offers.")
+    p = argparse.ArgumentParser(prog="mcp-pin-guard", usage=USAGE, description="Check, pin and guard the tools an MCP server offers.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True, metavar="scan|pin|check|run|demo")
     s = sub.add_parser("scan"); s.add_argument("--config"); s.set_defaults(go=scan)
@@ -145,8 +145,8 @@ def main(argv=None):
     try:
         return args.go(args, command)
     except (ServerError, ValueError) as e:
-        print(f"mcp-tool-guard: {e}", file=sys.stderr)
+        print(f"mcp-pin-guard: {e}", file=sys.stderr)
         return 2
     except OSError as e:
-        print(f"mcp-tool-guard: {e.filename}: {e.strerror}", file=sys.stderr)
+        print(f"mcp-pin-guard: {e.filename}: {e.strerror}", file=sys.stderr)
         return 2

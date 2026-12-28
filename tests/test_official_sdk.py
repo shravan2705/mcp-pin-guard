@@ -21,7 +21,7 @@ class OfficialSdk(unittest.TestCase):
             self.skipTest("pip install mcp to run this test")
         with tempfile.TemporaryDirectory() as folder:
             env, lockfile = {**os.environ, "PYTHONPATH": str(ROOT)}, str(Path(folder, "l.json"))
-            guard = [sys.executable, "-m", "mcp_tool_guard"]
+            guard = [sys.executable, "-m", "mcp_pin_guard"]
             subprocess.run([*guard, "pin", "shop", "--lock", lockfile, "--", *SERVER], env=env, check=True, capture_output=True)
 
             async def talk(mode):

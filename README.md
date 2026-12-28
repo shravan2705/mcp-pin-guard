@@ -1,11 +1,11 @@
-# mcp-tool-guard: know what your MCP servers tell your AI
+# mcp-pin-guard: know what your MCP servers tell your AI
 
-[![ci](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-tool-guard/actions/workflows/ci.yml)
+[![ci](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/shravan2705/mcp-pin-guard/actions/workflows/ci.yml)
 
 An MCP server gives your AI client a list of tools, and the model reads every tool's description as part of its
 prompt. So a server can put instructions there that you never see, or change a tool after you approved it.
 
-`mcp-tool-guard` **scans** a server before you trust it, **pins** the tools you approve, and **guards** the
+`mcp-pin-guard` **scans** a server before you trust it, **pins** the tools you approve, and **guards** the
 connection from then on. It's plain Python with no dependencies, and works with any MCP server you start with a command.
 
 <picture>
@@ -18,8 +18,8 @@ connection from then on. It's plain Python with no dependencies, and works with 
 ## Try it in one minute (Python 3.10+)
 
 ```bash
-pip install git+https://github.com/shravan2705/mcp-tool-guard
-mcp-tool-guard demo
+pip install git+https://github.com/shravan2705/mcp-pin-guard
+mcp-pin-guard demo
 ```
 
 Real output:
@@ -55,8 +55,8 @@ guard and the messages between them are real. The private key and the conversati
 **1. Scan it.** The exit code is 1 if anything serious is found, so it works in CI too.
 
 ```bash
-mcp-tool-guard scan -- python3 /path/to/server.py
-mcp-tool-guard scan --config claude_desktop_config.json   # every server in a client config
+mcp-pin-guard scan -- python3 /path/to/server.py
+mcp-pin-guard scan --config claude_desktop_config.json   # every server in a client config
 ```
 
 Scanning starts the server and asks for its tools. It never calls one. This is what a poisoned tool looks like:
@@ -75,13 +75,13 @@ server: 2 tools
 are left out unless you add `--accept NAME`.
 
 ```bash
-mcp-tool-guard pin notes -- python3 /path/to/server.py
+mcp-pin-guard pin notes -- python3 /path/to/server.py
 ```
 
 **3. Run it behind the guard.** Point your AI client at the guard instead of the server. In Claude Code:
 
 ```bash
-claude mcp add notes -- mcp-tool-guard run notes --lock /path/to/mcp-guard.lock.json
+claude mcp add notes -- mcp-pin-guard run notes --lock /path/to/mcp-guard.lock.json
 ```
 
 In a JSON config (Claude Desktop, Cursor and others):
@@ -90,7 +90,7 @@ In a JSON config (Claude Desktop, Cursor and others):
 {
   "mcpServers": {
     "notes": {
-      "command": "mcp-tool-guard",
+      "command": "mcp-pin-guard",
       "args": ["run", "notes", "--lock", "/path/to/mcp-guard.lock.json"]
     }
   }
@@ -100,7 +100,7 @@ In a JSON config (Claude Desktop, Cursor and others):
 **4. After an update, see what changed.** Read the new definition, then pin again if you're happy with it.
 
 ```bash
-mcp-tool-guard check notes
+mcp-pin-guard check notes
 ```
 
 ```text
@@ -143,8 +143,8 @@ Works with the current MCP version (2026-07-28, which has no handshake) and with
 ## Tests
 
 ```bash
-git clone https://github.com/shravan2705/mcp-tool-guard
-cd mcp-tool-guard
+git clone https://github.com/shravan2705/mcp-pin-guard
+cd mcp-pin-guard
 pip install . mcp            # mcp is only needed for the test against the official SDK
 python3 -m unittest discover -s tests -v
 ```
@@ -152,11 +152,11 @@ python3 -m unittest discover -s tests -v
 ## Files
 
 ```
-mcp_tool_guard/rules.py    what a poisoned tool looks like, and what a secret looks like
-mcp_tool_guard/lock.py     fingerprints of approved tools
-mcp_tool_guard/proxy.py    the guard: every decision, then the plumbing
-mcp_tool_guard/client.py   a small MCP client, used to scan and pin
-mcp_tool_guard/demo.py     the nine cases above
+mcp_pin_guard/rules.py    what a poisoned tool looks like, and what a secret looks like
+mcp_pin_guard/lock.py     fingerprints of approved tools
+mcp_pin_guard/proxy.py    the guard: every decision, then the plumbing
+mcp_pin_guard/client.py   a small MCP client, used to scan and pin
+mcp_pin_guard/demo.py     the nine cases above
 examples/sdk_server.py     a server made with the official SDK, to try the guard on
 ```
 

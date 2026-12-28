@@ -10,15 +10,15 @@ Add a pending publisher at <https://pypi.org/manage/account/publishing/> with ex
 
 | Field | Value |
 |---|---|
-| PyPI project name | `mcp-tool-guard` |
+| PyPI project name | `mcp-pin-guard` |
 | Owner | `shravan2705` |
-| Repository name | `mcp-tool-guard` |
+| Repository name | `mcp-pin-guard` |
 | Workflow name | `publish.yml` |
 | Environment name | `pypi` |
 
 ## Every release
 
-1. Change `__version__` in `mcp_tool_guard/__init__.py` and merge it to `main`.
+1. Change `__version__` in `mcp_pin_guard/__init__.py` and merge it to `main`.
 2. On GitHub, create a release with the tag `v` + that version, for example `v0.1.0`.
 3. Watch the **publish** workflow under Actions. The new version is then on PyPI.
 

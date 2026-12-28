@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-REPO = "https://github.com/shravan2705/mcp-tool-guard"
+REPO = "https://github.com/shravan2705/mcp-pin-guard"
 RAW = REPO.replace("github.com", "raw.githubusercontent.com")
 
 
@@ -15,7 +15,7 @@ def convert(text: str, version: str) -> str:
     text = re.sub(r"^\s*(</?picture>|<source .*>)\n", "", text, flags=re.M)
     text = re.sub(r'^\s*<img src="docs/', f'<img src="{RAW}/v{version}/docs/', text, flags=re.M)
     text = text.replace("](docs/", f"]({REPO}/blob/v{version}/docs/")
-    text = text.replace(f"pip install git+{REPO}", "pip install mcp-tool-guard")
+    text = text.replace(f"pip install git+{REPO}", "pip install mcp-pin-guard")
     left = re.findall(r'(?:src|srcset)="docs/|\]\(docs/|git\+https', text)
     if left:
         sys.exit(f"README still has links or commands that don't work on PyPI: {left}")
@@ -23,7 +23,7 @@ def convert(text: str, version: str) -> str:
 
 
 if __name__ == "__main__":
-    version = re.search(r'__version__ = "(.+?)"', Path("mcp_tool_guard/__init__.py").read_text()).group(1)
+    version = re.search(r'__version__ = "(.+?)"', Path("mcp_pin_guard/__init__.py").read_text()).group(1)
     readme = Path("README.md")
     readme.write_text(convert(readme.read_text(encoding="utf-8"), version), encoding="utf-8")
     print(f"README.md converted for PyPI, version {version}")
