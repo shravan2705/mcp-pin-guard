@@ -18,7 +18,7 @@ def load(path):
     except FileNotFoundError:
         return {"version": 1, "servers": {}}
     if data.get("version") != 1:
-        raise ValueError(f"{path} was written by a different version of mcp-tool-guard")
+        raise ValueError(f"{path} was written by a different version of mcp-pin-guard")
     return data
 
 

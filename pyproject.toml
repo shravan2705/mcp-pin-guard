@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-tool-guard"
+name = "mcp-pin-guard"
 description = "Scan, pin and guard MCP servers: stops poisoned tool descriptions, rug pulls, unapproved tools and leaked keys."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,14 +16,14 @@ dependencies = []
 dynamic = ["version"]
 
 [project.scripts]
-mcp-tool-guard = "mcp_tool_guard.cli:main"
+mcp-pin-guard = "mcp_pin_guard.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/shravan2705/mcp-tool-guard"
-Issues = "https://github.com/shravan2705/mcp-tool-guard/issues"
+Homepage = "https://github.com/shravan2705/mcp-pin-guard"
+Issues = "https://github.com/shravan2705/mcp-pin-guard/issues"
 
 [tool.setuptools]
-packages = ["mcp_tool_guard"]
+packages = ["mcp_pin_guard"]
 
 [tool.setuptools.dynamic]
-version = { attr = "mcp_tool_guard.__version__" }
+version = { attr = "mcp_pin_guard.__version__" }

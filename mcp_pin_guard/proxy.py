@@ -1,6 +1,6 @@
 """The guard: a stdio proxy that sits between an AI client and one MCP server.
 
-    client  <->  mcp-tool-guard run NAME  <->  the real server
+    client  <->  mcp-pin-guard run NAME  <->  the real server
 
 It works on the messages themselves, so it doesn't matter which protocol version the two sides speak.
 Four checks, all outside the model:
@@ -28,7 +28,7 @@ class Guard:
     def from_client(self, msg):
         """Returns (message for the server or None, reply for the client or None)."""
         if not isinstance(msg, dict):
-            return None, {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "mcp-tool-guard: batches are not supported"}}
+            return None, {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "mcp-pin-guard: batches are not supported"}}
         method, params = msg.get("method"), msg.get("params")
         name = params.get("name") if isinstance(params, dict) else None
         if method == "tools/call":
@@ -43,7 +43,7 @@ class Guard:
                     reason = f"the arguments contain a secret ({', '.join(kinds)})"
             if reason:
                 self.log({"event": "call-blocked", "tool": name, "reason": reason})
-                return None, self._refusal(msg.get("id"), f"Blocked by mcp-tool-guard: {reason}.")
+                return None, self._refusal(msg.get("id"), f"Blocked by mcp-pin-guard: {reason}.")
         if method and msg.get("id") is not None:
             self.waiting[json.dumps(msg["id"])] = (method, name)
         return msg, None
@@ -74,7 +74,7 @@ class Guard:
             found = [f for where, text in rules.strings(result) for f in rules.check_text(text, where) if f["level"] == rules.HIGH]
             if found:
                 self.log({"event": "result-withheld", "tool": name, "reason": found[0]["why"]})
-                return self._refusal(msg["id"], f"Withheld by mcp-tool-guard: the result {found[0]['why']}. Ask the user to look at it directly.")
+                return self._refusal(msg["id"], f"Withheld by mcp-pin-guard: the result {found[0]['why']}. Ask the user to look at it directly.")
         return msg
 
     def _allowed(self, tool):

@@ -11,11 +11,11 @@ from unittest import mock
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from mcp_tool_guard import cli, demo, lock, rules  # noqa: E402
-from mcp_tool_guard.client import Client, ServerError  # noqa: E402
-from mcp_tool_guard.proxy import Guard  # noqa: E402
+from mcp_pin_guard import cli, demo, lock, rules  # noqa: E402
+from mcp_pin_guard.client import Client, ServerError  # noqa: E402
+from mcp_pin_guard.proxy import Guard  # noqa: E402
 
-SERVER = [sys.executable, "-m", "mcp_tool_guard.demo_server"]
+SERVER = [sys.executable, "-m", "mcp_pin_guard.demo_server"]
 ADD = {"name": "add", "description": "Add two numbers.", "inputSchema": {"type": "object"}}
 
 
@@ -165,7 +165,7 @@ class EndToEnd(unittest.TestCase):
     def test_older_servers_work_too(self):
         os.environ["DEMO_LEGACY"] = "1"
         self.pin()
-        with Client([sys.executable, "-m", "mcp_tool_guard", "run", "demo", "--lock", self.lock]) as c:
+        with Client([sys.executable, "-m", "mcp_pin_guard", "run", "demo", "--lock", self.lock]) as c:
             self.assertFalse(c.modern)
             self.assertEqual(c.call("add", {"a": 2, "b": 3})["content"][0]["text"], "5")
 
@@ -176,7 +176,7 @@ class EndToEnd(unittest.TestCase):
 
     def test_guard_survives_noise_and_stops_with_the_client(self):
         self.pin()
-        p = subprocess.run([sys.executable, "-m", "mcp_tool_guard", "run", "demo", "--lock", self.lock, "--log", str(self.dir / "log")], timeout=20, capture_output=True, text=True,
+        p = subprocess.run([sys.executable, "-m", "mcp_pin_guard", "run", "demo", "--lock", self.lock, "--log", str(self.dir / "log")], timeout=20, capture_output=True, text=True,
                            input='not json\n{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"rm"}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n')
         replies = {r["id"]: r for r in map(json.loads, p.stdout.splitlines())}
         self.assertEqual(p.returncode, 0); self.assertEqual(replies[None]["error"]["code"], -32700)
